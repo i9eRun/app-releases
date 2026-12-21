@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>i9eRun 앱 다운로드 센터</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #3b82f6;
+      --gold: #fbbf24;
+      --mint: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 20px 12px 26px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .app-list { display: flex; flex-direction: column; gap: 16px; }
+    .app-card {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .app-top { display: flex; align-items: center; gap: 14px; }
+    .app-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .app-meta { flex: 1; min-width: 0; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+    .badge.ver { background: rgba(251, 191, 36, 0.2); color: var(--gold); }
+    .app-title { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .app-desc { margin: 8px 0 12px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
+    .notes {
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-download {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 18px;
+      border-radius: 14px;
+      min-width: 200px;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 14px 14px;
+      border-radius: 14px;
+    }
+    .tip {
+      margin-top: 24px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: #d1fae5;
+      line-height: 1.6;
+    }
+    .loading { text-align: center; color: var(--muted); padding: 40px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📲 i9eRun 앱 다운로드 센터</h1>
+      <p>안드로이드 폰에서 바로 APK를 내려받고 설치할 수 있는 전용 허브입니다.<br/>설치 후에는 각 앱 안에서 최신 버전으로 자동 업데이트됩니다.</p>
+    </header>
+
+    <div id="appList" class="app-list">
+      <div class="loading">최신 앱 목록을 불러오는 중...</div>
+    </div>
+
+    <div class="tip">
+      <strong>📱 안드로이드 / 키즈폰 설치 안내</strong><br/>
+      1. 아래 <strong>APK 다운로드</strong> 버튼을 눌러 파일을 내려받습니다.<br/>
+      2. 다운로드 완료 후 파일을 열어 설치하며, 최초 1회 <strong>"출처를 알 수 없는 앱 설치 허용"</strong>을 켜 주세요.<br/>
+      3. 설치된 앱은 앞으로 새 버전이 나오면 앱 안에서 버튼 하나로 자동 업데이트됩니다!
+    </div>
+  </div>
+
+  <script>
+    async function loadHub() {
+      const container = document.getElementById('appList');
+      try {
+        const res = await fetch('./catalog.json?t=' + Date.now());
+        const catalog = await res.json();
+        const cards = await Promise.all(catalog.apps.map(async (app) => {
+          let manifest = null;
+          try {
+            const mRes = await fetch('./' + app.manifestPath + '?t=' + Date.now());
+            if (mRes.ok) manifest = await mRes.json();
+          } catch (_) {}
+          return { app, manifest };
+        }));
+
+        container.innerHTML = '';
+        for (const { app, manifest } of cards) {
+          const ver = manifest ? 'v' + manifest.versionName : '준비중';
+          const sizeMb = manifest && manifest.apkSizeBytes
+            ? (manifest.apkSizeBytes / (1024 * 1024)).toFixed(2) + ' MB'
+            : '';
+          const dlUrl = manifest ? manifest.apkDownloadUrl : '#';
+          const relUrl = manifest ? manifest.releasePageUrl : 'https://github.com/i9eRun/app-releases/releases';
+          const notes = manifest && manifest.releaseNotes ? manifest.releaseNotes : '최신 버전 APK입니다.';
+
+          const card = document.createElement('div');
+          card.className = 'app-card';
+          card.innerHTML = `
+            <div class="app-top">
+              <div class="app-icon">${app.icon || '📱'}</div>
+              <div class="app-meta">
+                <div class="badge-row">
+                  <span class="badge">${app.category || 'Android'}</span>
+                  <span class="badge ver">${ver}</span>
+                  ${sizeMb ? `<span class="badge">${sizeMb}</span>` : ''}
+                </div>
+                <h2 class="app-title">${app.appName}</h2>
+              </div>
+            </div>
+            <p class="app-desc">${app.description || ''}</p>
+            <div class="notes">${notes}</div>
+            <div class="btn-row">
+              <a class="btn-download" href="${dlUrl}">⬇️ 최신 APK 다운로드 (${ver})</a>
+              <a class="btn-secondary" href="${relUrl}" target="_blank">릴리스 보기</a>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      } catch (e) {
+        container.innerHTML = '<div class="loading">목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';
+      }
+    }
+    loadHub();
+  </script>
+</body>
+</html>
