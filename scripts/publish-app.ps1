@@ -67,14 +67,21 @@ if (-not $existing) {
 
 # 3. Git 커밋 & 푸시
 Push-Location $repoRoot
-git add "apps/$AppId/latest.json" catalog.json
-git commit -m "Release $AppId v$cleanVer"
-git push origin main
+git add "apps/$AppId/latest.json" catalog.json scripts/publish-app.ps1
+$diffOut = git diff --cached --name-only
+if ($diffOut) {
+    git -c user.name="i9eRun" -c user.email="i9eRun@users.noreply.github.com" commit -m "Release $AppId v$cleanVer"
+    git push origin main
+}
 Pop-Location
 
 # 4. GitHub Release 생성/갱신 및 APK 업로드
-$exists = $true
-try { & $gh release view $releaseTag --repo "$HubOwner/$HubRepo" | Out-Null } catch { $exists = $false }
+$prevPref = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+& $gh release view $releaseTag --repo "$HubOwner/$HubRepo" 2>&1 | Out-Null
+$exists = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $prevPref
+
 if ($exists) {
     & $gh release upload $releaseTag $tempApk --repo "$HubOwner/$HubRepo" --clobber
     & $gh release edit $releaseTag --repo "$HubOwner/$HubRepo" --title "$AppName v$cleanVer" --notes $ReleaseNotes

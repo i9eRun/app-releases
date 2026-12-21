@@ -1,12 +1,12 @@
-{
-  "appId": "minjun-english-quest",
-  "appName": "민준이의 영어모험",
-  "versionName": "2.1.0",
-  "versionCode": 4,
-  "releaseTag": "minjun-english-quest-v2.1.0",
-  "apkDownloadUrl": "https://github.com/i9eRun/app-releases/releases/download/minjun-english-quest-v2.1.0/minjun-english-quest.apk",
-  "releasePageUrl": "https://github.com/i9eRun/app-releases/releases/tag/minjun-english-quest-v2.1.0",
-  "releaseNotes": "공용 다운로드 허브(i9eRun/app-releases) 자동 업데이트 연동!",
-  "apkSizeBytes": 2873000,
-  "updatedAt": "2026-12-21T05:00:00Z"
+﻿{
+    "appId":  "minjun-english-quest",
+    "appName":  "민준이의 영어모험",
+    "versionName":  "2.1.0",
+    "versionCode":  4,
+    "releaseTag":  "minjun-english-quest-v2.1.0",
+    "apkDownloadUrl":  "https://github.com/i9eRun/app-releases/releases/download/minjun-english-quest-v2.1.0/minjun-english-quest.apk",
+    "releasePageUrl":  "https://github.com/i9eRun/app-releases/releases/tag/minjun-english-quest-v2.1.0",
+    "releaseNotes":  "공용 다운로드 허브(i9eRun/app-releases) 자동 업데이트 연동! 이제 모든 앱을 한 곳에서 다운로드·업데이트할 수 있어요.",
+    "apkSizeBytes":  2872767,
+    "updatedAt":  "2026-12-21T05:44:14Z"
 }
