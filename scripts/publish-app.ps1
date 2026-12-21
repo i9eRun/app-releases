@@ -45,8 +45,9 @@ $manifestObj = [ordered]@{
     apkSizeBytes = $apkSize
     updatedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
 }
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $manifestPath = Join-Path $appDir "latest.json"
-$manifestObj | ConvertTo-Json -Depth 4 | Set-Content -Path $manifestPath -Encoding UTF8
+[IO.File]::WriteAllText($manifestPath, ($manifestObj | ConvertTo-Json -Depth 4), $utf8NoBom)
 
 # 2. catalog.json에 새 앱이면 자동 추가
 $catalogPath = Join-Path $repoRoot "catalog.json"
@@ -62,7 +63,7 @@ if (-not $existing) {
         manifestPath = "apps/$AppId/latest.json"
     }
     $catalog.apps = @($catalog.apps) + $newEntry
-    $catalog | ConvertTo-Json -Depth 5 | Set-Content -Path $catalogPath -Encoding UTF8
+    [IO.File]::WriteAllText($catalogPath, ($catalog | ConvertTo-Json -Depth 5), $utf8NoBom)
 }
 
 # 3. Git 커밋 & 푸시
