@@ -1,15 +1,23 @@
 {
-  "hubName": "i9eRun 앱 다운로드 센터",
-  "owner": "i9eRun",
-  "repo": "app-releases",
-  "apps": [
-    {
-      "appId": "minjun-english-quest",
-      "appName": "민준이의 영어모험",
-      "icon": "🐉",
-      "category": "초4 영어 게임 퀘스트",
-      "description": "로블록스·브롤스타즈·폴가이즈 30일 4단계 영어 퀘스트 + 아침 9시 음성 알람",
-      "manifestPath": "apps/minjun-english-quest/latest.json"
-    }
-  ]
+    "hubName":  "i9eRun 앱 다운로드 센터",
+    "owner":  "i9eRun",
+    "repo":  "app-releases",
+    "apps":  [
+                 {
+                     "appId":  "minjun-english-quest",
+                     "appName":  "민준이의 영어모험",
+                     "icon":  "🐉",
+                     "category":  "초4 영어 게임 퀘스트",
+                     "description":  "로블록스·브롤스타즈·폴가이즈 30일 4단계 영어 퀘스트 + 아침 9시 음성 알람",
+                     "manifestPath":  "apps/minjun-english-quest/latest.json"
+                 },
+                 {
+                     "appId":  "minjun-english-defense",
+                     "appName":  "민준이의 영어 디펜스",
+                     "icon":  "🛡️",
+                     "category":  "초4 영어 디펜스·카드·보이스",
+                     "description":  "영단어 타워 디펜스 + 영문장 카드 배틀 TCG + 보이스 보스 포획 (난이도 조절 지원)",
+                     "manifestPath":  "apps/minjun-english-defense/latest.json"
+                 }
+             ]
 }
